@@ -1,31 +1,33 @@
 # FedLens
 
 ```
-        [C1]·····[C2]·····[C3]
-          \         |        /
-    ·····  \        |       /  ·····
-   ·       ·\       |      /·       ·
-   ·  client \      |     / client  ·
-   ·       ·  \     |    /  ·       ·
-    ·····  ·   \    |   /   ·  ·····
-                \   |  /
-              ╔══╧══╧══╧══╗
-              ║  GLOBAL   ║
-              ║   MODEL   ║
-              ╚═════╤═════╝
-                    │
-              ┌─────▼─────┐
-              │  (  lens  │
-              │ ( FedLens )│
-              │  (       │
-              └─────┬─────┘
-                    │
-          ┌─────────┼─────────┐
-          ▼         ▼         ▼
-       [SHAP]   [MATRIX]  [PRIVACY]
+         [C1] ········ [C2] ········ [C3]
+           \               |               /
+            \              |              /
+    ·······  \             |             /  ·······
+   ·          \            |            /          ·
+   ·  client   \           |           /   client  ·
+   ·            \          |          /            ·
+    ·······      \         |         /      ·······
+                  \        |        /
+                   \       |       /
+               ╔═══╧═══════╧═══════╧═══╗
+               ║       GLOBAL MODEL    ║
+               ╚═══════════╤═══════════╝
+                           │
+               ┌───────────▼───────────┐
+               │                       │
+               │   ◉  F e d L e n s   │
+               │                       │
+               └───────────┬───────────┘
+                           │
+             ┌─────────────┼─────────────┐
+             │             │             │
+             ▼             ▼             ▼
+          [SHAP]       [MATRIX]      [PRIVACY]
 ```
 
-**FedLens** — Open-source explainability toolkit for Federated Learning models, built with PyTorch & SHAP.  
+**FedLens** — Open-source explainability toolkit for Federated Learning models, built with PyTorch & SHAP.
 Per-client SHAP visualizations, real confusion matrices, aggregation impact analysis, and differential privacy auditing — all returned as embeddable image buffers.
 
 ---
@@ -47,7 +49,7 @@ Per-client SHAP visualizations, real confusion matrices, aggregation impact anal
 ## Features
 
 - **Client Model Explanation** — SHAP `GradientExplainer` visualizations per client model, returned as a `BytesIO` PNG buffer ready for APIs or notebooks
-- **Global Model Explanation** — SHAP summary plot + real confusion matrix computed from live model inference (not dummy zeros)
+- **Global Model Explanation** — SHAP summary plot + real confusion matrix computed from live model inference
 - **Aggregation Impact Analysis** — Side-by-side SHAP summaries and accuracy bar chart comparing pre- and post-aggregation global model states
 - **Privacy Impact Analysis** — Feature-level mean absolute SHAP difference between an original and differentially private model, with a text summary
 - **Embed-friendly** — All outputs are `BytesIO` buffers; no temp files written to disk
@@ -82,7 +84,7 @@ pip install -i https://test.pypi.org/simple/ fedlens
 Or install from source:
 
 ```bash
-git clone https://github.com/Ratheshan03/FedLens.git
+git clone https://github.com/lordradez23/FedLens.git
 cd FedLens
 pip install -e .
 ```
