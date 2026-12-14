@@ -77,11 +77,9 @@ class FedLens:
             outputs = self.global_model(test_images)
             _, preds = torch.max(outputs, 1)
 
-        true_labels = test_labels.cpu().numpy()
-        pred_labels = preds.cpu().numpy()
-        conf_matrix = confusion_matrix(true_labels, pred_labels)
+        conf_matrix = confusion_matrix(test_labels.cpu().numpy(), preds.cpu().numpy())
 
-        fig_conf_matrix, ax = plt.subplots(figsize=(8, 8))
+        fig, ax = plt.subplots(figsize=(8, 8))
         ConfusionMatrixDisplay(conf_matrix).plot(ax=ax)
         plt.title("Confusion Matrix")
         buf_conf_matrix = io.BytesIO()
@@ -192,10 +190,6 @@ class FedLens:
             plt.close()
 
         return interpretation_text, plot_buffer
-
-    # ------------------------------------------------------------------
-    # Private helpers
-    # ------------------------------------------------------------------
 
     def _evaluate_aggregation(self, model_pre, model_post):
         inputs, labels = next(iter(self.data_loader))
